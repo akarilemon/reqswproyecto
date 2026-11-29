@@ -14,4 +14,3 @@ Abre `index.html` en el navegador (doble clic). No necesita instalación ni serv
 ## Notas
 - Los datos viven en memoria: al recargar la página se reinician.
 - Clave de autorización del Dueño para cancelaciones (demo): `1234`.
-- Para agregar una pantalla: crea `js/vistas/x.js` con `V.x=function(){...}`, agrégala a `NAV` y `R` en `datos.js` y añade su `<script>` en `index.html`.
