@@ -1,0 +1,6 @@
+/* Acciones de caja: abrir, movimientos y corte */
+function abrir(){const f=+$("#fo").value;if(!(f>=0)||$("#fo").value==="")return toast("Captura el fondo inicial");S.caja={fondo0:f,fondo:f,t:Date.now(),t0:Date.now(),u:S.role};log("Apertura de caja","Fondo "+m(f));render()}
+function cc(){const c=S.caja,os=S.orders.filter(o=>o.estado!="Cancelado"&&o.t>=c.t0),s=k=>os.reduce((a,o)=>a+o.pay[k]-(k=="e"?o.pay.ch:0),0),mv=k=>S.movs.filter(x=>x.t>=c.t0&&x.k==k).reduce((a,x)=>a+x.v,0);return{e:s("e"),t:s("t"),x:s("x"),exp:c.fondo+s("e")+mv("Depósito")-mv("Retiro")}}
+function mov(){const v=+$("#mv").value,mo=$("#mt").value.trim();if(!(v>0&&mo))return toast("Monto y motivo son obligatorios");S.movs.push({k:$("#mk").value,v,mo,t:Date.now()});log($("#mk").value,`${m(v)} · ${mo}`);render()}
+function corte(f){const k=cc(),g=i=>+$(i).value||0,d=(g("#ce")-k.exp)+(g("#ct")-k.t)+(g("#cx")-k.x);if(!$("#ce").value)return toast("Captura el efectivo contado");
+log(f?"Corte final":"Corte parcial",`Esperado ${m(k.exp+k.t+k.x)} · contado ${m(g("#ce")+g("#ct")+g("#cx"))} · diferencia ${m(d)}`);toast(d?`Corte guardado con diferencia de ${m(d)}`:"Corte cuadrado");if(f)S.caja=null;else{S.caja.t0=Date.now();S.caja.fondo=g("#ce")}render()}

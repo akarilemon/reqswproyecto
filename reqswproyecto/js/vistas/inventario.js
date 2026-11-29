@@ -1,0 +1,3 @@
+/* Vista: Inventario y alertas de stock */
+V.inventario=function(){const lo=Object.entries(I).filter(([k])=>inv(k)!="Suficiente");
+return`<h2>Inventario</h2>${lo.length?`<div class="al"><b>Reabastecer:</b> ${lo.map(([k,i])=>i.n).join(", ")}</div>`:""}<div class="card"><table><tr><th>Insumo</th><th>Existencia</th><th>Mínimo</th><th>Nivel</th><th>Estado</th><th></th></tr>${Object.entries(I).map(([k,i])=>`<tr><td>${i.n}</td><td>${i.s} ${i.u}</td><td>${i.min}</td><td><div class="bar"><i style="width:${Math.min(100,i.s/(i.min*3)*100)}%"></i></div></td><td><span class="chip s-${inv(k).split(" ")[0]}">${inv(k)}</span></td><td><button class="g sm" onclick="adj('${k}')">Ajustar</button></td></tr>`).join("")}</table></div>`};

@@ -1,0 +1,3 @@
+/* Acciones de cocina: cambiar estado y cancelar */
+function adv(id,e){S.orders.find(o=>o.id==id).estado=e;render()}
+function cancelO(id){modal(`<h3>Cancelar pedido #${id}</h3><textarea id="cm" placeholder="Motivo (obligatorio)"></textarea>${S.role!="Dueño"?`<input id="cp" type="password" placeholder="Clave de autorización del Dueño (demo: 1234)">`:""}`,["Cancelar pedido",()=>{if(!$("#cm").value.trim()){toast("El motivo es obligatorio");return false}if(S.role!="Dueño"&&$("#cp").value!="1234"){toast("Requiere autorización del Dueño (RG-009)");return false}S.orders.find(o=>o.id==id).estado="Cancelado";log("Cancelación",`Pedido #${id}: ${$("#cm").value}`);render()}],"Volver")}

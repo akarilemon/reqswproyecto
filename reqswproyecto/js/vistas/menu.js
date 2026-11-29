@@ -1,0 +1,2 @@
+/* Vista: Menú y precios */
+V.menu=function(){return`<h2>Menú</h2><p>Versión ${S.ver} vigente. Los precios solo cambian una vez al año (RG-001).</p><div class="grid">${P.map(p=>`<div class="card"><b>${p.n}</b><br>${m(p.p)} <span class="chip s-${stat(p)}">${stat(p)}</span><div class="act" style="justify-content:flex-start"><button class="g sm" onclick="price(${p.id})">Precio</button><button class="g sm" onclick="P[${p.id}].off^=1;log('${p.off?"Alta":"Baja"} de producto',P[${p.id}].n);render()">${p.off?"Activar":"Dar de baja"}</button></div></div>`).join("")}</div>`};

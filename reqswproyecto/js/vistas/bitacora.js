@@ -1,0 +1,2 @@
+/* Vista: Bitácora de acciones */
+V.bitacora=function(){return`<h2>Bitácora</h2><div class="card"><table><tr><th>Fecha</th><th>Usuario</th><th>Acción</th><th>Detalle</th></tr>${S.log.map(l=>`<tr><td>${new Date(l.t).toLocaleString("es-MX")}</td><td>${l.u}</td><td>${l.a}</td><td>${l.d}</td></tr>`).join("")||"<tr><td colspan=4>Aún no hay registros. Cancela un pedido, ajusta inventario o haz un corte.</td></tr>"}</table></div>`};
